@@ -77,7 +77,7 @@ main{animation:rise .6s ease}@keyframes rise{from{opacity:0}}
 .tabs [aria-pressed=true]{background:var(--petal);color:var(--red)}
 #shopAll h1{font-size:clamp(42px,6vw,84px);color:var(--red)}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:44px 18px}
-.card{display:flex;flex-direction:column;text-align:center}.card .get{display:flex;gap:8px;margin-top:auto;padding-top:14px}.card .get .btn{flex:1;min-height:46px;padding:0 10px}
+.card{display:flex;flex-direction:column;text-align:center}.card .get{display:flex;gap:8px;margin-top:auto;padding-top:14px}.card .get .btn{flex:1;min-height:36px;padding:0 10px;font-size:14px}.card .heart{width:36px;height:36px}.card .heart svg{width:18px;height:18px}
 .pic{display:block;width:100%;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--petal)}
 .pic img{position:absolute;inset:0;transition:opacity .5s,transform .8s}
 .pic img+img{opacity:0;display:none}
@@ -85,8 +85,8 @@ main{animation:rise .6s ease}@keyframes rise{from{opacity:0}}
 .heart{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #11315655}
 .heart[aria-pressed=true] svg{fill:var(--red)}
 .card h3{font:500 16px/1.3 Lato,sans-serif;margin-top:14px}.card p{color:var(--soft);font-size:15px}
-.sz{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.sz button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px #11315640;font-weight:500;font-size:14px;transition:background-color .25s,color .25s}
+.sz{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.sz button{position:relative;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px #11315640;font-weight:500;font-size:12.5px;transition:background-color .25s,color .25s}.sz button::after{content:"";position:absolute;inset:-5px}
 .sz button:hover,.sz [aria-pressed=true]{background:var(--red);color:#fff}
 
 .vow{position:relative;display:grid;grid-template-columns:min(52.4%,clamp(480px,56vw,800px)*.8) minmax(0,1fr);background:var(--sky)}
@@ -97,7 +97,7 @@ main{animation:rise .6s ease}@keyframes rise{from{opacity:0}}
 
 #stories{background:var(--red)}#stories h2{color:var(--petal)}#stories .love figure{background:#fff}
 .stars{display:inline-flex;gap:3px;color:var(--red)}.stars svg{width:20px;height:20px;stroke-width:1.5}.stars .f{fill:currentColor}
-.card .cr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px;margin-top:8px;color:var(--ink)}.rate .stars svg{width:24px;height:24px}.rev .score+p .stars svg{width:28px;height:28px}
+.card .cr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px;margin-top:8px;color:var(--ink)}.rate .stars svg{width:19px;height:19px}.rev .score+p .stars svg{width:22px;height:22px}
 .love{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:40px}
 .love figure{grid-column:span 2;display:flex;flex-direction:column;gap:16px;margin:0;padding:28px;border-radius:32px;background:var(--petal)}
 .love figure:nth-child(n+4){grid-column:span 3}
@@ -116,40 +116,52 @@ footer p{flex-basis:100%;color:var(--soft);margin-top:12px}
 
 .crumb{padding-block:20px 8px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 10px}.crumb>*{padding-block:8px}.crumb span{color:var(--soft)}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,88px);align-items:start;padding-block:12px clamp(56px,7vw,104px)}
-.buy{display:grid;gap:20px}.buy h1{font-size:clamp(42px,4.8vw,74px);color:var(--red)}.buy h2{font-size:32px;margin-bottom:6px}
+.buy{display:grid;gap:16px;font-size:15px}.buy h1{font-size:clamp(28px,3.3vw,48px);color:var(--red)}.buy h2{font-size:23px;margin-bottom:4px}.buy .btn{min-height:42px;padding:0 20px;font-size:14.5px}
+#pdp .top h2{font-size:clamp(28px,3.4vw,48px)}
 .shots{--h:min(80vh,820px);order:1;position:sticky;top:84px;display:grid;grid-template-columns:minmax(0,calc(var(--h)*.8)) clamp(60px,calc(var(--h)*.145),112px);gap:12px;align-items:start}
 .gal{display:flex;align-items:start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
 .gal img{flex:none;width:100%;height:auto;aspect-ratio:4/5;scroll-snap-align:start;background:var(--petal)}
 .thumbs{display:grid;gap:8px}.thumbs button{display:block;aspect-ratio:4/5;background:var(--petal);opacity:.65;transition:opacity .3s}.thumbs img{display:block;width:100%;height:100%;object-fit:contain}.thumbs button:hover,.thumbs [aria-current=true]{opacity:1}.thumbs [aria-current=true]{outline:2px solid var(--red);outline-offset:2px}
 .sz .out:not([aria-pressed=true]){color:var(--soft);background:linear-gradient(to top right,transparent calc(50% - 1px),#4a627d80 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
 .btn.off,.btn.off:hover{background:none;color:var(--soft);box-shadow:inset 0 0 0 1.5px #11315640;cursor:default}
-.price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:24px;font-weight:500}
-.rate{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:400;min-height:32px}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:20px;font-weight:500}
+.rate{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:400;min-height:32px}
 .lab{display:flex;justify-content:space-between;font-weight:600}.lab a{font-weight:400}
-.row{display:grid;grid-template-columns:132px 1fr 52px;gap:10px}
-.qty{display:flex;align-items:center;justify-content:space-between;border-radius:99px;box-shadow:inset 0 0 0 1.5px #11315655}.qty button{width:44px;height:52px;font-size:20px}
-.row .heart{width:52px;height:52px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:15px;padding:16px;background:var(--petal);border-radius:32px}
+.row{display:grid;grid-template-columns:108px 1fr 42px;gap:10px}
+.qty{display:flex;align-items:center;justify-content:space-between;border-radius:99px;box-shadow:inset 0 0 0 1.5px #11315655}.qty button{width:38px;height:42px;font-size:18px}
+.row .heart{width:42px;height:42px}.row .heart svg{width:20px;height:20px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:13.5px;padding:12px;background:var(--petal);border-radius:32px}
 details{border-bottom:1px solid #11315633}summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
 details>*:not(summary){margin-bottom:16px}details li{padding:4px 0 4px 18px;position:relative}details li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .why{background:var(--red);color:#fff}.why .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:40px clamp(32px,6vw,96px)}
 .buy [data-go=why]{display:inline-block}
-.why h2{color:var(--petal);font-size:clamp(36px,4.4vw,60px)}.why h2+p{margin-top:20px;font-size:18px;max-width:32ch}.why b{white-space:nowrap}
+.why h2{color:var(--petal);font-size:clamp(27px,3.3vw,46px)}.why h2+p{margin-top:16px;font-size:16px;max-width:32ch}.why b{white-space:nowrap}
 .why ul{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(24px,3vw,48px)}.why li{border-top:1px solid #ffffff4d;padding-top:18px}
-.why h3{font:italic 400 clamp(23px,2vw,28px)/1.2 Lato,system-ui,sans-serif;color:var(--petal);margin-bottom:8px}
-.fit{max-width:calc(760px + 2*var(--g));text-align:center}.who{font-size:20px;margin-top:12px}.nb{margin-top:20px;text-align:left}.fit h2,.rev h2{font-size:clamp(36px,4.4vw,60px)}
-table{width:100%;border-collapse:collapse;margin-top:28px;font-variant-numeric:tabular-nums;background:#fff}
-th,td{width:20%;padding:16px 6px;text-align:center;border:1px solid #11315640;font-weight:400}thead th{background:var(--red);color:#fff;border-color:#ffffff40;font-size:18px}td{transition:background-color .3s}td.on{background:var(--petal);font-weight:700}
+.why li p{font-size:15px}.why h3{font:italic 400 clamp(19px,1.7vw,23px)/1.2 Lato,system-ui,sans-serif;color:var(--petal);margin-bottom:8px}
+.rev h2,.fit h2{font-size:clamp(28px,3.4vw,48px)}.fit{max-width:calc(1080px + 2*var(--g));font-size:15px}.who{margin-top:6px}.nb{margin-top:12px;font-size:14px;color:var(--soft)}
+.fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 24px;margin-bottom:20px}
+.unit{display:flex;background:#fff;border-radius:99px;padding:3px}.unit button{min-height:36px;padding:0 18px;border-radius:99px;font-size:14px}.unit [aria-pressed=true]{background:var(--red);color:#fff}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:20px;align-items:stretch}
+.find,.how{background:#fff;padding:20px}.find{margin-top:20px;display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end}
+.fit h3{font:italic 400 22px/1.2 Lato,system-ui,sans-serif;color:var(--red)}.find h3,.find .hint,#found{grid-column:1/-1}.find .hint{margin-top:-8px;font-size:14px;color:var(--soft)}
+.find label{display:grid;gap:5px;font-size:14px;font-weight:600}.find label span{display:flex;align-items:center;border:1.5px solid #11315655;padding-right:12px;color:var(--soft);font-weight:400}.find label span:focus-within{border-color:var(--red)}
+.find input{flex:1;width:100%;border:0;background:none;font:16px Lato,sans-serif;color:var(--ink);padding:9px 0 9px 12px;outline:none}.find .btn{min-height:44px;padding:0 20px;font-size:14.5px}
+#found:empty{display:none}#found{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;background:var(--petal);padding:14px 16px}#found p{flex:1 1 240px}#found b{color:var(--red)}#found .big{display:block;font-size:26px;line-height:1.2}
+.how{display:flex;flex-direction:column;gap:14px}.how svg{display:block;width:100%;height:auto;aspect-ratio:280/300;max-width:230px;margin:auto;font:600 13px Lato,sans-serif;stroke:none;fill:var(--red)}
+.how .form{fill:var(--petal);stroke:var(--red);stroke-width:1.5}.how .tape{fill:none;stroke:var(--red);stroke-width:1.75;stroke-dasharray:5 4;stroke-linecap:round}.how .stand{fill:none;stroke:var(--red);stroke-width:1.5;stroke-linecap:round}
+.how li{font-size:14px;padding:5px 0;border-top:1px solid #11315620}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:#fff}
+th,td{width:20%;padding:11px 6px;text-align:center;border:1px solid #11315640;font-weight:400}thead th{background:var(--red);color:#fff;border-color:#ffffff40}thead th:has(button){padding:0}thead button{width:100%;min-height:44px}thead .on{background:var(--ink)}thead .on button{font-weight:700;text-decoration:underline;text-underline-offset:5px}td{transition:background-color .3s}td.on{background:var(--petal);font-weight:700}
 .rev{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
-.score{font-size:84px;margin:10px 0 14px;color:var(--red)}.rev .love{margin-top:0;grid-template-columns:1fr}.rev .love figure:nth-child(n){grid-column:auto}
+.score{font-size:56px;margin:8px 0 10px;color:var(--red)}.rev .love{margin-top:0;grid-template-columns:1fr}.rev .love figure:nth-child(n){grid-column:auto}
 .none{padding:32px;border-radius:32px;background:var(--petal)}
 .more{grid-template-columns:repeat(4,minmax(0,1fr))}.bar{display:none}
 
 dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:none;max-height:none}dialog::backdrop{background:#081a3080}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;z-index:2}
 #pick{width:min(460px,calc(100vw - 32px));margin:auto;padding:24px}#pick .it{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;padding-right:40px}#pick .it img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--petal)}
-#pick h2{font-size:30px;line-height:1.1;margin-bottom:8px}#pick .it+p{margin:20px 0 12px}.ps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
-.ps>*{display:grid;gap:2px;text-align:center;padding:14px 2px;text-decoration:none;font-size:14px;color:var(--soft);box-shadow:inset 0 0 0 1.5px #11315655;transition:background-color .25s,color .25s}.ps b{font-size:20px;color:var(--red)}.ps a:hover,.ps a:hover b{background:var(--red);color:#fff}.ps span b{color:var(--soft);text-decoration:line-through;font-weight:400}.ps span{background:#4a627d14;box-shadow:none}
+#pick h2{font-size:25px;line-height:1.1;margin-bottom:8px}#pick .it+p{margin:20px 0 12px}.ps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.ps>*{display:grid;gap:1px;text-align:center;padding:10px 2px;text-decoration:none;font-size:13px;color:var(--soft);box-shadow:inset 0 0 0 1.5px #11315655;transition:background-color .25s,color .25s}.ps b{font-size:17px;color:var(--red)}.ps a:hover,.ps a:hover b{background:var(--red);color:#fff}.ps span b{color:var(--soft);text-decoration:line-through;font-weight:400}.ps span{background:#4a627d14;box-shadow:none}
 #pick .more-link{text-decoration:underline;text-underline-offset:4px;min-height:44px}
 .side{width:min(430px,100vw);height:100dvh;margin:0 0 0 auto;padding:24px}.side[open]{display:flex;flex-direction:column;gap:18px}
 .side h2{font-size:44px}.side ul{flex:1;overflow:auto}
@@ -160,7 +172,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
 
 @media(max-width:1240px){.look{flex-basis:100%}}
 @media(max-width:1000px){
- .why .wrap{grid-template-columns:minmax(0,1fr)}
+ .why .wrap{grid-template-columns:minmax(0,1fr)}.fg{grid-template-columns:minmax(0,1fr)}.how{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center;gap:6px 28px}.how h3{grid-column:1/-1}
  .week{display:flex;flex-wrap:wrap;justify-content:center;gap:32px 16px}.day{flex:0 0 calc((100% - 32px)/3)}
  .grid,.more{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
  .pd,.rev{grid-template-columns:minmax(0,1fr)}.shots{order:-1;position:static;justify-content:center}
@@ -169,6 +181,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
 }
 @media(max-width:640px){
  .why ul{grid-template-columns:minmax(0,1fr);gap:22px}
+ .find{grid-template-columns:1fr 1fr;padding:16px}.find .btn[type=submit]{grid-column:1/-1}.how{grid-template-columns:minmax(0,1fr);padding:16px}
  header .wrap{height:62px}header nav a+a{display:none}header img{height:32px}
  .hero{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;column-gap:4vw;padding-bottom:32px}
  .hero h1{font-size:21.5vw}.hero h1 span{padding-top:18px}.hero h1 span:first-child{grid-column:1;justify-self:end}.hero h1 span:last-child{grid-column:2}
@@ -177,7 +190,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
  .vow{grid-template-columns:minmax(0,1fr)}
  .love figure:nth-child(n){grid-column:1/-1}.look{grid-template-columns:1fr}.week{gap:28px 14px}.day{flex-basis:calc((100% - 14px)/2)}.plan{border-radius:28px}.plan b{flex-basis:100%}.plan .btn{flex:1 1 100%}
  .shots{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
- .row{grid-template-columns:116px 1fr 52px}.row .btn{padding:0 10px}
+ .row{grid-template-columns:104px 1fr 42px}.row .btn{padding:0 10px}.bar{font-size:14px;line-height:1.4}.bar .btn{min-height:42px;padding:0 22px;font-size:14.5px}
  .bar{display:flex;position:fixed;inset:auto 0 0;z-index:4;background:var(--paper);padding:10px var(--g);justify-content:space-between;align-items:center;gap:14px;box-shadow:0 -1px 0 #11315633}
  body.pdp footer{padding-bottom:100px}body.pdp .toast{bottom:88px}.join .btn{padding:0 20px}footer img{margin-right:40%}
 }
@@ -347,9 +360,30 @@ const buyOn=()=>{const b=$('buynow');if(!b)return;const k=b.dataset.buy,no=gone(
  if(no){b.removeAttribute('href');b.setAttribute('aria-disabled','true')}else{b.href=`https://www.halerue.com/cart/${IDS[k][SZ.indexOf(size)]}:${qty}`;b.removeAttribute('aria-disabled')}
  $('pdp').querySelectorAll('[data-size]').forEach(x=>{const o=gone(k,x.dataset.size);x.classList.toggle('out',o);x.setAttribute('aria-label','Size '+x.dataset.size+(o?', sold out':''))})};
 const pick=k=>{const p=by(k);$('pick').dataset.k=k;$('pick').innerHTML=close+`<div class="it"><img src="${src(p,1)}" alt=""><div><h2>${p.t}</h2><b>${rs(p.p)}</b></div></div><p>Choose your size to go straight to checkout.</p><div class="ps">${SZ.map((z,i)=>gone(k,z)?`<span><b>${z}</b>Sold out</span>`:`<a href="https://www.halerue.com/cart/${IDS[k][i]}:1" aria-label="Buy size ${z}, chest ${FIT[k][0][i]} inches"><b>${z}</b>Chest ${FIT[k][0][i]}"</a>`).join('')}</div><button class="more-link" data-open="${k}">See all photos and the size chart</button>`};
-fetch('https://www.halerue.com/collections/all/products.json?limit=250').then(r=>r.json()).then(j=>{j.products.forEach(p=>p.variants.forEach(v=>{if(v.available===false)OUT.add(v.id)}));if($('buynow')){if(!picked)size=firstIn($('buynow').dataset.buy);sizeOn()}if($('pick').open)pick($('pick').dataset.k)}).catch(()=>{});
+fetch('https://www.halerue.com/collections/all/products.json?limit=250').then(r=>r.json()).then(j=>{j.products.forEach(p=>p.variants.forEach(v=>{if(v.available===false)OUT.add(v.id)}));if($('buynow')){if(!picked)size=firstIn($('buynow').dataset.buy);sizeOn()}if($('found'))$('found').innerHTML=mySize($('buynow').dataset.buy);if($('pick').open)pick($('pick').dataset.k)}).catch(()=>{});
+// Size chart. Measurements are kept in inches; what a shopper types stays on this page only
+let unit='in';const me={c:0,w:0},UP={ivory:1}; // UP = pieces whose sheet says to take one size bigger
+const U=v=>unit==='in'?v:Math.round(v*2.54),ul=()=>unit==='in'?'"':' cm',shown=v=>v?String(unit==='in'?Math.round(v*10)/10:Math.round(v*2.54)):'';
+const chart=k=>`<div class="fh"><div><h2>Size chart</h2><p class="who">${by(k).t}</p></div><div class="unit" role="group" aria-label="Units">${[['in','Inches'],['cm','cm']].map(([u,n])=>`<button data-unit="${u}" aria-pressed="${u===unit}">${n}</button>`).join('')}</div></div>
+ <div class="fg"><div><table><thead><tr><th>Size</th>${SZ.map(z=>`<th data-col="${z}"><button data-set="${z}" aria-label="Choose size ${z}">${z}</button></th>`).join('')}</tr></thead><tbody>${['Chest','Waist','Hip','Length'].map((n,i)=>FIT[k][i]?`<tr><th>${n}</th>${FIT[k][i].map((v,j)=>`<td data-col="${SZ[j]}">${U(v)}</td>`).join('')}</tr>`:'').join('')}</tbody></table>
+ <p class="nb"><b>Note:</b> ${NOTE[k]?NOTE[k]+' ':''}The model is 5'9" and wears size S. All measurements are in ${unit==='in'?'inches':'centimetres'}.</p>
+ <form class="find" id="find" novalidate><h3>Find my size</h3><p class="hint">Fill in one or both. We will match it to this piece.</p>${[['c','Your chest'],['w','Your waist']].map(([n,t])=>`<label>${t}<span><input name="${n}" inputmode="decimal" autocomplete="off" value="${shown(me[n])}">${unit}</span></label>`).join('')}<button class="btn" type="submit">Show my size</button><div id="found" role="status">${mySize(k)}</div></form></div>
+ <div class="how"><h3>How to measure</h3><svg viewBox="0 0 280 300" aria-hidden="true"><path class="stand" d="M120 276v16M90 294h60"/><path class="form" d="M106 10C107 26 104 36 94 42C80 49 64 52 56 62C54 78 62 92 61 112C61 136 78 152 78 176C78 204 58 222 55 250L57 272C95 281 145 281 183 272L185 250C182 222 162 204 162 176C162 152 179 136 179 112C178 92 186 78 184 62C176 52 160 49 146 42C136 36 133 26 134 10Z"/><path class="tape" d="M61 112Q120 128 179 112M78 176Q120 189 162 176M55 250Q120 266 185 250M212 44V272"/><path class="stand" d="M205 44h14M205 272h14"/><g text-anchor="middle"><text x="120" y="110">Chest</text><text x="120" y="173">Waist</text><text x="120" y="247">Hip</text></g><text x="222" y="163">Length</text></svg>
+ <ul><li><b>Chest:</b> around the fullest part, tape level.</li><li><b>Waist:</b> around the narrowest part.</li><li><b>Hip:</b> around the widest part.</li><li><b>Length:</b> top of the shoulder to the hem.</li></ul></div></div>`;
+const mySize=k=>{const F=FIT[k];if(!me.c&&!me.w)return '';const say=j=>`chest ${U(F[0][j])}${ul()}, waist ${U(F[1][j])}${ul()}`,i=SZ.findIndex((z,j)=>(!me.c||F[0][j]+.25>=me.c)&&(!me.w||F[1][j]+.25>=me.w));
+ if(i<0)return `<p>This piece goes up to <b>XL</b> (${say(3)}), and your measurements are above that.</p>`;
+ const up=UP[k]&&i<3?1:0,z=SZ[i+up];return `<p><b class="big">We suggest ${z}</b>Size ${z}: ${say(i+up)}.${up?' This piece is fitted, so we went one size up.':UP[k]?' This piece is fitted, so it may feel snug.':''}${gone(k,z)?' It is sold out right now.':''}</p><button class="btn" type="button" data-set="${z}">Choose ${z}</button>`};
+const q1=x=>$('fitIn').querySelector(x).focus({preventScroll:true});
+const reChart=()=>{const b=$('buynow');if(b){$('fitIn').innerHTML=chart(b.dataset.buy);sizeOn()}};
+const readMe=()=>{for(const n of ['c','w']){const v=parseFloat($('find').elements[n].value.replace(',','.'))||0;if(shown(me[n])!==$('find').elements[n].value.trim())me[n]=unit==='in'?v:v/2.54}};
+document.addEventListener('submit',e=>{if(e.target.id!=='find')return;e.preventDefault();const v=['c','w'].map(n=>parseFloat(e.target.elements[n].value.replace(',','.'))||0).filter(Boolean);const say=t=>$('found').innerHTML=`<p>${t}</p>`;
+ if(!v.length){me.c=me.w=0;return say('Type your chest or waist first.')}
+ const other=unit==='in'?v.every(x=>x>60&&x<=160):v.every(x=>x>=20&&x<50);if(other){unit=unit==='in'?'cm':'in';toast(unit==='cm'?'Switched to cm':'Switched to inches')}
+ if(!v.every(x=>unit==='in'?x>=20&&x<=60:x>=50&&x<=160))return say(`Please check the numbers. They should be in ${unit==='in'?'inches':'cm'}.`);
+ if(other)for(const n of ['c','w']){const x=parseFloat(e.target.elements[n].value.replace(',','.'))||0;me[n]=unit==='in'?x:x/2.54}else readMe();
+ reChart();$('found').scrollIntoView({block:'nearest',behavior:'smooth'})});
 const sizeOn=()=>{buyOn();$('pdp').querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.size===size));$('pdp').querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x.dataset.col===size));$('barz').textContent='Size '+size};
-const product=k=>{const p=by(k),R=revs(k),fit=FIT[k];size=firstIn(k);qty=1;picked=false;
+const product=k=>{const p=by(k),R=revs(k);size=firstIn(k);qty=1;picked=false;
  const more=[...P.filter(x=>x.cat===p.cat&&x!==p),...P.filter(x=>x.cat!==p.cat)].slice(0,4);
  $('pdp').innerHTML=`<div class="wrap" style="--s:${p.s}">
  <nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a><a href="#all">Shop all</a><span>${p.t}</span></nav>
@@ -357,7 +391,7 @@ const product=k=>{const p=by(k),R=revs(k),fit=FIT[k];size=firstIn(k);qty=1;picke
  <div class="buy"><h1>${p.t}</h1>
  <div class="price"><span>${rs(p.p)}</span><a class="rate" href="#reviews" data-go="reviews">${stars(avg(k))}${R.length?`${avg(k).toFixed(1)}, ${many(k)}`:'No reviews yet'}</a></div>
  <p>${p.d}${WHY[k]?` <a href="#why" data-go="why">Why it’s worth ${rs(p.p)}</a>`:''}</p>
- <div><div class="lab"><span>Size</span><a href="#fit" data-go="fit">Size chart</a></div><div class="sz">${SZ.map(z=>`<button data-size="${z}">${z}</button>`).join('')}</div></div>
+ <div><div class="lab"><span>Size</span><a href="#fit" data-go="fit">Size chart and my size</a></div><div class="sz">${SZ.map(z=>`<button data-size="${z}">${z}</button>`).join('')}</div></div>
  <div class="row"><div class="qty"><button data-q="-1" aria-label="One fewer">−</button><span id="q" aria-live="polite">1</span><button data-q="1" aria-label="One more">+</button></div><button class="btn" data-add="${k}">Add to bag</button>${hb(p)}</div>
  <a class="btn line" id="buynow" data-buy="${k}">Buy now</a>
  <button class="btn line" data-copy="${k}">Copy link</button>
@@ -365,8 +399,7 @@ const product=k=>{const p=by(k),R=revs(k),fit=FIT[k];size=firstIn(k);qty=1;picke
  <div class="acc">${p.w?`<details open><summary>${wear(p)}</summary><ul>${p.w.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}</div>
  <div><h2>Good to know</h2><div class="acc">${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></div></div></div>
  ${WHY[k]?`<section class="sec why" id="why"><div class="wrap"><div><h2>Why it’s worth ${rs(p.p)}</h2><p>Wear it once a week for a year and it costs you about <b>${rs(Math.round(p.p/52))} a wear</b>.</p></div><ul>${WHY[k].map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></div></section>`:''}
- <section class="sec tint" id="fit"><div class="wrap fit"><h2>Size chart</h2><p class="who">${p.t}</p><table><thead><tr><th>Size</th>${SZ.map(z=>`<th data-col="${z}">${z}</th>`).join('')}</tr></thead><tbody>${['Chest','Waist','Hip','Length'].map((n,i)=>fit[i]?`<tr><th>${n}</th>${fit[i].map((v,j)=>`<td data-col="${SZ[j]}">${v}</td>`).join('')}</tr>`:'').join('')}</tbody></table>
- <p class="nb"><b>Note:</b> ${NOTE[k]?NOTE[k]+' ':''}The model is 5'9" and wears size S. All measurements are in inches.</p></div></section>
+ <section class="sec tint" id="fit"><div class="wrap fit" id="fitIn">${chart(k)}</div></section>
  <section class="sec wrap" id="reviews" style="--s:${p.s}"><div class="rev"><div><h2>Reviews</h2>${R.length?`<p class="big score">${avg(k).toFixed(1)}</p><p>${stars(avg(k))}</p><p>${many(k)}</p>`:''}<p style="margin-top:14px"><a href="${url(p)}">Write a review on halerue.com</a></p></div>
  ${R.length?`<div class="love">${R.map(x=>fig(x)).join('')}</div>`:'<p class="none">No reviews for this piece yet. Be the first to tell us how it fits.</p>'}</div></section>
  <section class="sec wrap" style="padding-top:0"><div class="top"><h2>You may also love</h2></div><div class="grid more">${more.map(card).join('')}</div></section>
@@ -403,6 +436,8 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('close' in d)b.closest('dialog').close();
  else if(d.open){b.closest('dialog')?.close();location.hash='piece-'+d.open}
+ else if(d.set){size=d.set;picked=true;sizeOn();toast(gone($('buynow').dataset.buy,size)?`Size ${size} is sold out right now`:`Size ${size} selected`)}
+ else if(d.unit){if(d.unit!==unit){readMe();unit=d.unit;reChart();q1(`[data-unit=${unit}]`)}}
  else if(d.pick){pick(d.pick);$('pick').showModal()}
  else if(d.shot){const g=b.closest('.shots').querySelector('.gal');g.scrollTo({left:g.children[d.shot].offsetLeft-g.children[0].offsetLeft,behavior:'smooth'})}
  else if(d.q){qty=Math.min(9,Math.max(1,qty+ +d.q));$('q').textContent=qty;buyOn()}
