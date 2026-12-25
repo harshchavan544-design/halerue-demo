@@ -337,6 +337,8 @@ const route=()=>{const h=location.hash.slice(1),k=h.startsWith('piece-')&&by(h.s
  at='';show('top');
  if(h&&h!=='top')$(h)?.scrollIntoView({behavior:was?'instant':'smooth'});else if(was)jump(h?0:homeY)};
 addEventListener('hashchange',route);
+// The page restores its own scroll position between views; the browser still does it on refresh
+addEventListener('pageshow',()=>history.scrollRestoration='manual');addEventListener('pagehide',()=>history.scrollRestoration='auto');
 const row=(p,x,b)=>`<li><img src="${src(p,1)}" alt=""><span><b>${p.t}</b><br>${x}</span>${b}</li>`;
 const ask=()=>'Help me choose! Which one should I get?\n'+saved.map(k=>`${by(k).t}, ${rs(by(k).p)}\n${url(by(k))}`).join('\n');
 const draw=()=>{$('nSaved').textContent=saved.length||'';$('nBag').textContent=bag.reduce((a,b)=>a+b.q,0)||'';
