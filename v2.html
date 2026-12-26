@@ -38,18 +38,11 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 main{animation:rise .6s ease}@keyframes rise{from{opacity:0}}
 
 .day img,.pic img,.look>img,.gal img,.vow>img,.love figcaption img,.side li img{object-fit:contain}
-.hero{background:var(--red);color:var(--petal);display:grid;grid-template-columns:minmax(0,1fr) min(33vw,540px,(clamp(600px,100vh - 104px,920px) - 4vh)*.8) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:3vw;padding:0 var(--g);overflow:hidden}
+.hero{background:var(--red);color:var(--petal);display:grid;grid-template-columns:minmax(0,1fr) min(40vw,780px,max(600px,(100vh - 104px)*.8)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:1.6vw;padding:0 1.6vw;overflow:hidden}
 .hero h1{display:contents;font-size:clamp(80px,13.6vw,250px)}
 .hero h1 span{grid-row:1;padding-top:4vh;line-height:.95;white-space:nowrap}
 .hero h1 span:first-child{grid-column:1;justify-self:end}.hero h1 span:last-child{grid-column:3}
-#h1{grid-column:2;grid-row:1/3;margin-top:4vh;align-self:end;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
-.say{grid-column:1;grid-row:2;align-self:end;padding-bottom:6vh;display:grid;gap:20px;justify-items:start}
-.seal{display:block;width:min(200px,100%);border-radius:50%;color:var(--red)}
-.seal svg{display:block;width:100%;height:auto;overflow:visible;fill:currentColor;stroke:none}
-.seal .edge{fill:var(--petal);transition:fill .3s}.seal:hover .edge{fill:#fff}
-.seal .spin{transform-origin:100px 100px;animation:spin 28s linear infinite}.seal:hover .spin,.seal:focus-visible .spin{animation-play-state:paused}@keyframes spin{to{transform:rotate(360deg)}}
-.seal .rt{font:500 16px Lato,system-ui,sans-serif;letter-spacing:.06em}.seal .ct{font:italic 400 33px Lato,system-ui,sans-serif;letter-spacing:-.01em}
-.seal .go{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.seal:hover .go{transform:translateX(5px)}
+#h1{grid-column:2;grid-row:1/3;align-self:end;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain}
 
 
 .top p{max-width:46ch;margin-top:14px}
@@ -177,16 +170,15 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
  .grid,.more{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
  .pd,.rev{grid-template-columns:minmax(0,1fr)}.shots{order:-1;position:static;justify-content:center}
  .love figure,.love figure:nth-child(n+4){grid-column:span 3}.love figure:first-child{grid-column:1/-1}
- .hero{grid-template-columns:minmax(0,1fr) 38vw minmax(0,1fr)}.hero h1{font-size:11.6vw}header nav{gap:16px;font-size:15px}
+ .hero{grid-template-columns:minmax(0,1fr) 47vw minmax(0,1fr)}.hero h1{font-size:11.6vw}header nav{gap:16px;font-size:15px}
 }
 @media(max-width:640px){
  .why ul{grid-template-columns:minmax(0,1fr);gap:22px}
  .find{grid-template-columns:1fr 1fr;padding:16px}.find .btn[type=submit]{grid-column:1/-1}.how{grid-template-columns:minmax(0,1fr);padding:16px}
  header .wrap{height:62px}header nav a+a{display:none}header img{height:32px}
- .hero{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;column-gap:4vw;padding-bottom:32px}
+ .hero{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;column-gap:4vw;padding:0 var(--g)}
  .hero h1{font-size:21.5vw}.hero h1 span{padding-top:18px}.hero h1 span:first-child{grid-column:1;justify-self:end}.hero h1 span:last-child{grid-column:2}
- #h1{grid-column:1/-1;grid-row:2;margin:4px auto 0;width:min(78vw,340px)}
- .seal{width:176px}.say{grid-column:1/-1;grid-row:3;padding:24px 0 0;justify-items:center;text-align:center;gap:16px}
+ #h1{grid-column:1/-1;grid-row:2;margin:4px calc(-1*var(--g)) 0;width:calc(100% + 2*var(--g))}
  .vow{grid-template-columns:minmax(0,1fr)}
  .love figure:nth-child(n){grid-column:1/-1}.look{grid-template-columns:1fr}.week{gap:28px 14px}.day{flex-basis:calc((100% - 14px)/2)}.plan{border-radius:28px}.plan b{flex-basis:100%}.plan .btn{flex:1 1 100%}
  .shots{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -211,10 +203,6 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
 <section class="hero" id="hero">
  <h1><span>Desk</span> <span>chic</span></h1>
  <img id="h1" src="hero.jpg" width="1080" height="1350" fetchpriority="high" alt="Model in the ivory collared top, dark blue jeans and round sunglasses">
- <div class="say"><a class="seal" href="#piece-ivory" aria-label="Get this look: Ivory Collared Top"><svg viewBox="0 0 200 200" aria-hidden="true">
-  <g class="spin"><path class="edge" d="M100 1C101.4 1 102.9 1.5 104.3 2.3C105.6 3 107 4.3 108.3 5.4C109.6 6.4 110.8 7.8 112 8.6C113.3 9.5 114.5 10.1 115.8 10.4C117.1 10.6 118.5 10.4 119.9 10C121.4 9.7 123 8.8 124.6 8.2C126.2 7.7 127.9 6.9 129.4 6.7C131 6.5 132.5 6.5 133.9 7C135.2 7.5 136.4 8.5 137.4 9.6C138.5 10.8 139.3 12.5 140.1 13.9C141 15.3 141.7 17 142.6 18.2C143.5 19.5 144.3 20.5 145.5 21.2C146.7 21.9 148 22.1 149.5 22.3C151 22.4 152.8 22.2 154.5 22.2C156.2 22.2 158 22.1 159.6 22.4C161.1 22.7 162.5 23.2 163.6 24.2C164.7 25.1 165.5 26.4 166.1 27.9C166.7 29.3 166.9 31.2 167.2 32.8C167.5 34.5 167.5 36.3 168 37.7C168.4 39.2 168.8 40.5 169.7 41.5C170.6 42.5 171.8 43.2 173.1 43.9C174.5 44.6 176.3 44.9 177.8 45.5C179.4 46.1 181.2 46.6 182.5 47.4C183.8 48.3 185 49.3 185.7 50.5C186.4 51.7 186.7 53.3 186.8 54.8C186.8 56.4 186.4 58.2 186.1 59.9C185.8 61.5 185.3 63.2 185.2 64.7C185.1 66.2 185.1 67.6 185.5 68.9C186 70.1 186.9 71.2 187.9 72.3C188.9 73.4 190.5 74.3 191.8 75.4C193 76.5 194.6 77.6 195.5 78.8C196.5 80.1 197.2 81.4 197.5 82.8C197.7 84.2 197.5 85.7 197 87.2C196.5 88.7 195.5 90.3 194.6 91.7C193.8 93.2 192.7 94.6 192.1 96C191.5 97.4 191 98.7 191 100C191 101.3 191.5 102.6 192.1 104C192.7 105.4 193.8 106.8 194.6 108.3C195.5 109.7 196.5 111.3 197 112.8C197.5 114.3 197.7 115.8 197.5 117.2C197.2 118.6 196.5 119.9 195.5 121.2C194.6 122.4 193 123.5 191.8 124.6C190.5 125.7 188.9 126.6 187.9 127.7C186.9 128.8 186 129.9 185.5 131.1C185.1 132.4 185.1 133.8 185.2 135.3C185.3 136.8 185.8 138.5 186.1 140.1C186.4 141.8 186.8 143.6 186.8 145.2C186.7 146.7 186.4 148.3 185.7 149.5C185 150.7 183.8 151.7 182.5 152.6C181.2 153.4 179.4 153.9 177.8 154.5C176.3 155.1 174.5 155.4 173.1 156.1C171.8 156.8 170.6 157.5 169.7 158.5C168.8 159.5 168.4 160.8 168 162.3C167.5 163.7 167.5 165.5 167.2 167.2C166.9 168.8 166.7 170.7 166.1 172.1C165.5 173.6 164.7 174.9 163.6 175.8C162.5 176.8 161.1 177.3 159.6 177.6C158 177.9 156.2 177.8 154.5 177.8C152.8 177.8 151 177.6 149.5 177.7C148 177.9 146.7 178.1 145.5 178.8C144.3 179.5 143.5 180.5 142.6 181.8C141.7 183 141 184.7 140.1 186.1C139.3 187.5 138.5 189.2 137.4 190.4C136.4 191.5 135.2 192.5 133.9 193C132.5 193.5 131 193.5 129.4 193.3C127.9 193.1 126.2 192.3 124.6 191.8C123 191.2 121.4 190.3 119.9 190C118.5 189.6 117.1 189.4 115.8 189.6C114.5 189.9 113.3 190.5 112 191.4C110.8 192.2 109.6 193.6 108.3 194.6C107 195.7 105.6 197 104.3 197.7C102.9 198.5 101.4 199 100 199C98.6 199 97.1 198.5 95.7 197.7C94.4 197 93 195.7 91.7 194.6C90.4 193.6 89.2 192.2 88 191.4C86.7 190.5 85.5 189.9 84.2 189.6C82.9 189.4 81.5 189.6 80.1 190C78.6 190.3 77 191.2 75.4 191.8C73.8 192.3 72.1 193.1 70.6 193.3C69 193.5 67.5 193.5 66.1 193C64.8 192.5 63.6 191.5 62.6 190.4C61.5 189.2 60.7 187.5 59.9 186.1C59 184.7 58.3 183 57.4 181.8C56.5 180.5 55.7 179.5 54.5 178.8C53.3 178.1 52 177.9 50.5 177.7C49 177.6 47.2 177.8 45.5 177.8C43.8 177.8 42 177.9 40.4 177.6C38.9 177.3 37.5 176.8 36.4 175.8C35.3 174.9 34.5 173.6 33.9 172.1C33.3 170.7 33.1 168.8 32.8 167.2C32.5 165.5 32.5 163.7 32 162.3C31.6 160.8 31.2 159.5 30.3 158.5C29.4 157.5 28.2 156.8 26.9 156.1C25.5 155.4 23.7 155.1 22.2 154.5C20.6 153.9 18.8 153.4 17.5 152.6C16.2 151.7 15 150.7 14.3 149.5C13.6 148.3 13.3 146.7 13.2 145.2C13.2 143.6 13.6 141.8 13.9 140.1C14.2 138.5 14.7 136.8 14.8 135.3C14.9 133.8 14.9 132.4 14.5 131.1C14 129.9 13.1 128.8 12.1 127.7C11.1 126.6 9.5 125.7 8.2 124.6C7 123.5 5.4 122.4 4.5 121.2C3.5 119.9 2.8 118.6 2.5 117.2C2.3 115.8 2.5 114.3 3 112.8C3.5 111.3 4.5 109.7 5.4 108.3C6.2 106.8 7.3 105.4 7.9 104C8.5 102.6 9 101.3 9 100C9 98.7 8.5 97.4 7.9 96C7.3 94.6 6.2 93.2 5.4 91.7C4.5 90.3 3.5 88.7 3 87.2C2.5 85.7 2.3 84.2 2.5 82.8C2.8 81.4 3.5 80.1 4.5 78.8C5.4 77.6 7 76.5 8.2 75.4C9.5 74.3 11.1 73.4 12.1 72.3C13.1 71.2 14 70.1 14.5 68.9C14.9 67.6 14.9 66.2 14.8 64.7C14.7 63.2 14.2 61.5 13.9 59.9C13.6 58.2 13.2 56.4 13.2 54.8C13.3 53.3 13.6 51.7 14.3 50.5C15 49.3 16.2 48.3 17.5 47.4C18.8 46.6 20.6 46.1 22.2 45.5C23.7 44.9 25.5 44.6 26.9 43.9C28.2 43.2 29.4 42.5 30.3 41.5C31.2 40.5 31.6 39.2 32 37.7C32.5 36.3 32.5 34.5 32.8 32.8C33.1 31.2 33.3 29.3 33.9 27.9C34.5 26.4 35.3 25.1 36.4 24.2C37.5 23.2 38.9 22.7 40.4 22.4C42 22.1 43.8 22.2 45.5 22.2C47.2 22.2 49 22.4 50.5 22.3C52 22.1 53.3 21.9 54.5 21.2C55.7 20.5 56.5 19.5 57.4 18.2C58.3 17 59 15.3 59.9 13.9C60.7 12.5 61.5 10.8 62.6 9.6C63.6 8.5 64.8 7.5 66.1 7C67.5 6.5 69 6.5 70.6 6.7C72.1 6.9 73.8 7.7 75.4 8.2C77 8.8 78.6 9.7 80.1 10C81.5 10.4 82.9 10.6 84.2 10.4C85.5 10.1 86.7 9.5 88 8.6C89.2 7.8 90.4 6.4 91.7 5.4C93 4.3 94.4 3 95.7 2.3C97.1 1.5 98.6 1 100 1z"/><path id="ring" fill="none" d="M100 172a72 72 0 0 1 0-144a72 72 0 0 1 0 144"/>
-   <text class="rt"><textPath href="#ring" startOffset="50%" text-anchor="middle">Ivory Collared Top</textPath></text><g transform="rotate(180 100 100)"><text class="rt"><textPath href="#ring" startOffset="50%" text-anchor="middle">with pearl buttons</textPath></text></g><path d="M23 94.2L24.5 97.9L28.5 98.2L25.5 100.8L26.4 104.7L23 102.6L19.6 104.7L20.5 100.8L17.5 98.2L21.5 97.9z"/><path d="M177 94.2L178.5 97.9L182.5 98.2L179.5 100.8L180.4 104.7L177 102.6L173.6 104.7L174.5 100.8L171.5 98.2L175.5 97.9z"/></g>
-  <text class="ct" x="100" y="97" text-anchor="middle">Get this</text><text class="ct" x="53" y="127">look</text><path class="go" d="M119 118h26m-9-9l9 9-9 9"/></svg></a></div>
 </section>
 <section class="sec wrap" id="shop"><div class="top"><h2>Shop all</h2><div class="tabs"></div></div><div class="grid shop"></div></section>
 <section class="sec tint" id="plan"><div class="wrap">
