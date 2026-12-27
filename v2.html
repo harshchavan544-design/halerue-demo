@@ -5,7 +5,6 @@
 <title>Hale & Rue desk chic</title>
 <meta name="claude:search" content="Design preview of a women's workwear online shop, Hale & Rue, in navy blue with full-length photos and large italic lettering. Shop all ten products, plan a Monday to Friday outfit week, read styling notes and customer reviews, open product pages with a size chart for each piece, and fill a sample bag. Also: boutique homepage mockup, Shopify theme concept.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" as="image" href="pink2.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
@@ -43,6 +42,9 @@ main{animation:rise .6s ease}@keyframes rise{from{opacity:0}}
 .hero picture{display:block}#h1{--m:750px;width:100%;height:max(100vw/2.8,min(125vw,max(var(--m),100vh - 104px)));aspect-ratio:4/5;object-fit:cover}
 .hero h1{font-size:clamp(80px,13.6vw,250px);line-height:.95;color:var(--red);text-align:center;white-space:nowrap;padding-top:clamp(20px,3vw,44px)}
 .hero{text-align:center;padding-bottom:clamp(28px,4vw,60px)}
+.chic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);padding-bottom:clamp(48px,6vw,88px)}
+.chic a{display:block;text-align:center;text-decoration:none;color:var(--red)}.chic img{height:auto;aspect-ratio:4/5;object-fit:contain;background:#fff;margin-bottom:14px}.chic b{display:block;font-weight:500;line-height:1.3}.chic a:hover b{text-decoration:underline;text-underline-offset:4px}.chic span{font-size:15px;color:var(--soft)}
+.yours{display:block;background:#0b0d0f}.yours img{height:auto;aspect-ratio:1860/1100;object-fit:contain}
 .top p{max-width:46ch;margin-top:14px}
 .week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .day h3{font:italic 400 28px/1.1 Lato,system-ui,sans-serif;color:var(--red);text-align:center;margin-bottom:12px}
@@ -108,7 +110,7 @@ footer p{flex-basis:100%;color:var(--soft);margin-top:12px}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,88px);align-items:start;padding-block:12px clamp(56px,7vw,104px)}
 .buy{display:grid;gap:16px;font-size:15px}.buy h1{font-size:clamp(28px,3.3vw,48px);color:var(--red)}.buy h2{font-size:23px;margin-bottom:4px}.buy .btn{min-height:42px;padding:0 20px;font-size:14.5px}
 #pdp .top h2{font-size:clamp(28px,3.4vw,48px)}
-.shots{--h:min(80vh,820px);order:1;position:sticky;top:84px;display:grid;grid-template-columns:minmax(0,calc(var(--h)*.8)) clamp(60px,calc(var(--h)*.145),112px);gap:12px;align-items:start}
+.shots{--h:min(80vh,820px);order:1;position:sticky;top:84px;display:grid;grid-template-columns:minmax(0,calc(var(--h)*.8)) min(clamp(60px,calc(var(--h)*.145),112px),calc((var(--h) - (var(--n) - 1)*8px)/var(--n)*.8),calc((100% - 12px - (var(--n) - 1)*6.4px)/(var(--n) + 1)));gap:12px;align-items:start}
 .gal{display:flex;align-items:start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
 .gal img{flex:none;width:100%;height:auto;aspect-ratio:4/5;scroll-snap-align:start;background:var(--petal)}
 .thumbs{display:grid;gap:8px}.thumbs button{display:block;aspect-ratio:4/5;background:var(--petal);opacity:.65;transition:opacity .3s}.thumbs img{display:block;width:100%;height:100%;object-fit:contain}.thumbs button:hover,.thumbs [aria-current=true]{opacity:1}.thumbs [aria-current=true]{outline:2px solid var(--red);outline-offset:2px}
@@ -120,7 +122,7 @@ footer p{flex-basis:100%;color:var(--soft);margin-top:12px}
 .row{display:grid;grid-template-columns:108px 1fr 42px;gap:10px}
 .qty{display:flex;align-items:center;justify-content:space-between;border-radius:99px;box-shadow:inset 0 0 0 1.5px #11315655}.qty button{width:38px;height:42px;font-size:18px}
 .row .heart{width:42px;height:42px}.row .heart svg{width:20px;height:20px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:13.5px;padding:12px;background:var(--petal);border-radius:32px}
+.facts img{width:34px;height:34px;margin:0 auto 6px;object-fit:contain;filter:invert(14%) sepia(45%) saturate(1900%) hue-rotate(184deg) brightness(94%)}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:13.5px;padding:12px;background:var(--petal);border-radius:32px}
 details{border-bottom:1px solid #11315633}summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
 details>*:not(summary){margin-bottom:16px}details li{padding:4px 0 4px 18px;position:relative}details li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .usp{background:var(--petal);color:var(--red);padding:16px 18px}.usp h3{font:italic 400 21px/1.2 Lato,system-ui,sans-serif;margin-bottom:8px}
@@ -158,11 +160,12 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
  #h1{--m:500px}.hero h1{font-size:11.6vw}header nav{gap:16px;font-size:15px}
 }
 @media(max-width:640px){
+ .chic{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
  header .wrap{height:62px}header nav a+a{display:none}header img{height:32px}
  #h1{height:auto;object-fit:contain}.hero h1{font-size:21.5vw}
  .vow{grid-template-columns:minmax(0,1fr)}
  .love figure:nth-child(n){grid-column:1/-1}.look{display:block}.week{gap:28px 14px}.day{flex-basis:calc((100% - 14px)/2)}
- .shots{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .shots{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(max(5,var(--n)),minmax(0,1fr))}
  .row{grid-template-columns:104px 1fr 42px}.row .btn{padding:0 10px}.bar{font-size:14px;line-height:1.4}.bar .btn{min-height:42px;padding:0 22px;font-size:14.5px}
  .bar{display:flex;position:fixed;inset:auto 0 0;z-index:4;background:var(--paper);padding:10px var(--g);justify-content:space-between;align-items:center;gap:14px;box-shadow:0 -1px 0 #11315633}
  body.pdp footer{padding-bottom:100px}body.pdp .toast{bottom:88px}.join .btn{padding:0 20px}footer img{margin-right:40%}
@@ -185,12 +188,19 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
  <div><picture><source media="(min-width:641px)" srcset="hero-wide.jpg"><img id="h1" src="hero.jpg" width="1080" height="1350" fetchpriority="high" alt="Model in the ivory collared top, dark blue jeans and round sunglasses"></picture></div>
  <h1>Desk chic</h1>
 </section>
+<section class="chic wrap" id="chic" aria-label="Desk chic pieces">
+ <a href="#piece-vest"><img loading="lazy" src="photos/chic-vest.webp" alt=""><b>Brown Tailored Vest</b><span>₹2,399</span></a>
+ <a href="#piece-blue"><img loading="lazy" src="photos/chic-blue.webp" alt=""><b>Blue Bell Cuff Shirt</b><span>₹1,260</span></a>
+ <a href="#piece-pink"><img loading="lazy" src="photos/chic-pink.webp" alt=""><b>Pink Linen V-Neck Buttoned Top</b><span>₹2,200</span></a>
+ <a href="#piece-black"><img loading="lazy" src="photos/chic-black.webp" alt=""><b>Structured Black Blazer</b><span>₹3,899</span></a>
+</section>
 <section class="sec tint" id="plan"><div class="wrap">
  <div class="top"><div><h2>Plan my week</h2><p>Five days, five outfits. Swap any piece until it feels like you.</p></div><button class="btn" id="mix">Surprise me</button></div>
  <div class="week" id="week"></div>
 </div></section>
 <section class="sec" id="style"><div class="wrap top"><h2>Wear it with</h2><div class="arrows"><button id="prev" aria-label="Previous look"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Next look"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  <div class="rail" id="rail" tabindex="0" aria-label="Wear it with"></div></section>
+<a class="yours" href="#all"><img loading="lazy" src="photos/yours.webp" width="1860" height="1100" alt="Yours, unapologetically. View the collection. Model in the linen tailored blazer with black trousers"></a>
 <section class="vow"><img loading="lazy" src="quote.jpg" width="864" height="1152" alt="Model in a brown V-neck buttoned jacket and cream satin trousers, seated against a white wall">
  <div><p class="big">While your work stays on top, your style stays with you.</p><p>We design formal wear that lifts your wardrobe without overstatement, in fabrics you will reach for again and again. Your work might wash you out, but our designs won’t.</p></div></section>
 <section class="sec" id="stories"><div class="wrap"><h2>Reviews</h2><div class="love" id="love"></div></div></section>
@@ -219,19 +229,19 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
 const $=i=>document.getElementById(i);
 // s = card tint, n = number of photos, hero = photos used beside the colour picker
 const P=[
- {k:'pink',t:'Pink Linen V-Neck Buttoned Top',h:'pink-linen-v-neck-buttoned-top',p:2200,cat:'Tops',c:'Linen pink',dot:'#f3a5c4',s:'#f5ccd9',n:4,hero:[3,2],f:'Pure linen',d:'A wide pointed collar and a V-neck, buttoned at the front in breathable pink linen.'},
- {k:'powder',t:'Powder Blue Top with Belt',h:'powder-blue-top-with-belt',p:1600,cat:'Tops',c:'Powder blue',dot:'#a9c8ee',s:'#c9def6',n:5,hero:[1,3],f:'Poly viscose',d:'A sleeveless top with a matching belt that draws in the waist. Hand wash the belt.'},
+ {k:'pink',t:'Pink Linen V-Neck Buttoned Top',h:'pink-linen-v-neck-buttoned-top',p:2200,cat:'Tops',c:'Linen pink',dot:'#f3a5c4',s:'#f5ccd9',n:3,hero:[3,2],f:'Pure linen',d:'A wide pointed collar and a V-neck, buttoned at the front in breathable pink linen.'},
+ {k:'powder',t:'Powder Blue Top with Belt',h:'powder-blue-top-with-belt',p:1600,cat:'Tops',c:'Powder blue',dot:'#a9c8ee',s:'#c9def6',n:6,hero:[1,3],f:'Poly viscose',d:'A sleeveless top with a matching belt that draws in the waist. Hand wash the belt.'},
  {k:'mint',t:'Mint Green Linen Shirt',h:'mint-green-linen-shirt',p:2300,cat:'Shirts',c:'Mint',dot:'#b5e0a2',s:'#d0ecc2',n:4,hero:[3,1],f:'Pure linen',d:'An easy short-sleeved linen shirt with a gathered waist and a chest pocket.'},
  {k:'ivory',t:'Ivory Collared Top',h:'ivory-collared-top',p:1499,cat:'Tops',c:'Butter ivory',dot:'#f8e9b8',s:'#f9edc4',n:5,hero:[1,2],f:'Poly viscose',d:'A statement lapel neckline, pearl buttons and a flattering tailored fit.',w:['Straight dark blue jeans','Dark brown trousers','A long brown satin skirt','Tailored black trousers']},
  {k:'dress',t:'White Belted Dress',h:'white-belted-dress',p:2399,cat:'Dresses',c:'Crisp white',dot:'#ffffff',s:'#eadfe3',n:5,hero:[3,1],f:'Banana crepe',d:'A crisp white midi with short cap sleeves and a slim brown belt. Desk to dinner without a change.',w:['Office days and meetings','Brunch with friends','Weekend outings','Team dinner'],where:1},
- {k:'blue',t:'Blue Bell Cuff Shirt',h:'blue-bell-cuff-shirt',p:1260,cat:'Shirts',c:'Sky blue',dot:'#8fc1e8',s:'#c4e0f3',n:4,hero:[2,3],f:'Cotton and viscose',d:'A concealed placket keeps it sleek, and wide bell cuffs give it the flourish.',w:['Dark brown formal trousers','Blue jeans','Burgundy formal trousers','Beige formal trousers']},
- {k:'camel',t:'Camel Asymmetrical Blazer',h:'camel-asymmetrical-blazer',p:2699,cat:'Blazers',c:'Camel',dot:'#cfa978',s:'#ecd5b4',n:5,hero:[1,2],f:'Terry rayon',d:'Collarless, with a wrap front, one statement button and hidden hooks to keep it closed.',w:['Tailored black trousers','Blue jeans','A black skort or formal shorts']},
+ {k:'blue',t:'Blue Bell Cuff Shirt',h:'blue-bell-cuff-shirt',p:1260,cat:'Shirts',c:'Sky blue',dot:'#8fc1e8',s:'#c4e0f3',n:5,hero:[2,3],f:'Cotton and viscose',d:'A concealed placket keeps it sleek, and wide bell cuffs give it the flourish.',w:['Dark brown formal trousers','Blue jeans','Burgundy formal trousers','Beige formal trousers']},
+ {k:'camel',t:'Camel Asymmetrical Blazer',h:'camel-asymmetrical-blazer',p:2699,cat:'Blazers',c:'Camel',dot:'#cfa978',s:'#ecd5b4',n:4,hero:[1,2],f:'Terry rayon',d:'Collarless, with a wrap front, one statement button and hidden hooks to keep it closed.',w:['Tailored black trousers','Blue jeans','A black skort or formal shorts']},
  {k:'linen',t:'Linen Tailored Blazer',h:'linen-tailored-blazer',p:3599,cat:'Blazers',c:'Rose tan',dot:'#b98a75',s:'#e9cdc0',n:2,f:'Pure linen',d:'A double-breasted linen blazer with a carefully finished lining.'},
- {k:'vest',t:'Brown Tailored Vest',h:'brown-tailored-vest',p:2399,cat:'Tops',c:'Espresso',dot:'#5a3029',s:'#e3c5bd',n:5,hero:[2,3],f:'PolyLinen',d:'Between a structured blazer and a fitted top, with a cinched waist and a split hem.',w:['White formal trousers','Blue jeans','A long white satin skirt','Black formal trousers']},
+ {k:'vest',t:'Brown Tailored Vest',h:'brown-tailored-vest',p:2399,cat:'Tops',c:'Espresso',dot:'#5a3029',s:'#e3c5bd',n:4,hero:[2,3],f:'PolyLinen',d:'Between a structured blazer and a fitted top, with a cinched waist and a split hem.',w:['White formal trousers','Blue jeans','A long white satin skirt','Black formal trousers']},
  {k:'black',t:'Structured Black Blazer',h:'structured-black-blazer',p:3899,cat:'Blazers',c:'Black',dot:'#26222a',s:'#ddd3dc',n:4,hero:[1,2],f:'Lycra and terry rayon',d:'Sharp shoulders and a sculpted neckline. Dry clean to keep its structure.'}
 ];
 const by=k=>P.find(p=>p.k===k),rs=n=>'₹'+n.toLocaleString('en-IN'),url=p=>'https://www.halerue.com/products/'+p.h;
-const src=(p,i)=>`${p.k}${i}.webp`,SZ=['S','M','L','XL'];
+const src=(p,i)=>`photos/${p.k}-${i}.webp`,SZ=['S','M','L','XL'];
 const heart=$('openSaved').querySelector('svg').outerHTML,close='<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 let saved=[],bag=[],cat='All',tt;
 try{saved=JSON.parse(localStorage.hrSaved||'[]').filter(by)}catch{}
@@ -287,7 +297,7 @@ const fig=(x,link)=>`<figure style="--s:${by(x.k).s}">${stars(x.r)}<blockquote>$
 
 // Photos narrower than 4:5 get their own stretched copy behind them
 const fill=m=>m.style.background=`url("${m.src}") 50%/100% 100%`;
-document.addEventListener('load',e=>{if(e.target.matches?.('img[src$=".webp"]:not(.look>img)'))fill(e.target)},true);
+document.addEventListener('load',e=>{if(e.target.matches?.('img[src$=".webp"]:not(.look>img,.chic img,.yours img)'))fill(e.target)},true);
 
 // Products
 const hb=p=>`<button class="heart" data-save="${p.k}" aria-pressed="${saved.includes(p.k)}" aria-label="Save ${p.t}">${heart}</button>`;
@@ -308,7 +318,7 @@ $('mix').onclick=()=>{const a=P.map(p=>p.k);for(let i=a.length-1;i>0;i--){const 
 
 // Wear it with, from the store's own suggestions
 const wear=p=>p.where?'Where to wear it':'Wear it with';
-$('rail').innerHTML=P.filter(p=>p.w).map(p=>`<article class="look"><img src="${src(p,({ivory:3,dress:1,blue:1,camel:3,vest:5})[p.k])}" alt="${p.t}, full outfit" loading="lazy"><div><h3>${p.t}</h3>${p.where?`<p>${wear(p)}</p>`:""}<ul>${p.w.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-open="${p.k}">View piece</button></div></article>`).join('');
+$('rail').innerHTML=P.filter(p=>p.w).map(p=>`<article class="look"><img src="${src(p,({ivory:3,dress:1,blue:2,camel:3,vest:1})[p.k])}" alt="${p.t}, full outfit" loading="lazy"><div><h3>${p.t}</h3>${p.where?`<p>${wear(p)}</p>`:""}<ul>${p.w.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-open="${p.k}">View piece</button></div></article>`).join('');
 const slide=d=>$('rail').scrollBy({left:d*($('rail').firstElementChild.offsetWidth+20),behavior:'smooth'});
 $('prev').onclick=()=>slide(-1);$('next').onclick=()=>slide(1);
 $('rail').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();slide(e.key==='ArrowRight'?1:-1)}};
@@ -341,7 +351,7 @@ const product=k=>{const p=by(k),R=revs(k);size=firstIn(k);qty=1;picked=false;
  const more=[...P.filter(x=>x.cat===p.cat&&x!==p),...P.filter(x=>x.cat!==p.cat)].slice(0,4);
  $('pdp').innerHTML=`<div class="wrap" style="--s:${p.s}">
  <nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a><a href="#all">Shop all</a><span>${p.t}</span></nav>
- <div class="pd"><div class="shots"><div class="gal" tabindex="0" aria-label="Photos">${Array.from({length:p.n},(_,i)=>`<img src="${src(p,i+1)}" alt="${p.t}, photo ${i+1} of ${p.n}" ${i?'loading="lazy"':""}>`).join('')}</div><div class="thumbs">${Array.from({length:p.n},(_,i)=>`<button data-shot="${i}" aria-label="Show photo ${i+1}" aria-current="${!i}"><img src="${src(p,i+1)}" alt="" loading="lazy"></button>`).join('')}</div></div>
+ <div class="pd"><div class="shots" style="--n:${p.n}"><div class="gal" tabindex="0" aria-label="Photos">${Array.from({length:p.n},(_,i)=>`<img src="${src(p,i+1)}" alt="${p.t}, photo ${i+1} of ${p.n}" ${i?'loading="lazy"':""}>`).join('')}</div><div class="thumbs">${Array.from({length:p.n},(_,i)=>`<button data-shot="${i}" aria-label="Show photo ${i+1}" aria-current="${!i}"><img src="${src(p,i+1)}" alt="" loading="lazy"></button>`).join('')}</div></div>
  <div class="buy"><h1>${p.t}</h1>
  <div class="price"><span>${rs(p.p)}</span><a class="rate" href="#reviews" data-go="reviews">${stars(avg(k))}${R.length?`${avg(k).toFixed(1)}, ${many(k)}`:'No reviews yet'}</a></div>
  <p>${p.d}</p>
@@ -350,7 +360,7 @@ const product=k=>{const p=by(k),R=revs(k);size=firstIn(k);qty=1;picked=false;
  <div class="row"><div class="qty"><button data-q="-1" aria-label="One fewer">−</button><span id="q" aria-live="polite">1</span><button data-q="1" aria-label="One more">+</button></div><button class="btn" data-add="${k}">Add to bag</button>${hb(p)}</div>
  <a class="btn line" id="buynow" data-buy="${k}">Buy now</a>
  <button class="btn line" data-copy="${k}">Copy link</button>
- <div class="facts"><span>Easy returns</span><span>Ships worldwide</span><span>Made in India</span></div>
+ <div class="facts">${[['return','Easy returns'],['ship','Ships worldwide'],['made','Made in India']].map(([i,t])=>`<span><img src="photos/icon-${i}.png" alt="" width="128" height="128">${t}</span>`).join('')}</div>
  <div class="acc">${p.w?`<details open><summary>${wear(p)}</summary><ul>${p.w.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}</div>
  <div><h2>Good to know</h2><div class="acc">${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></div></div></div>
  <section class="sec tint" id="fit"><div class="wrap fit" id="fitIn">${chart(k)}</div></section>
