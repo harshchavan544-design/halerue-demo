@@ -41,7 +41,7 @@ main{animation:rise .6s ease}@keyframes rise{from{opacity:0}}
 .hero{--m:750px}.hero>a{--H:max(100vw/2.625,min(133.34vw,max(var(--m),100vh - 104px)));display:block;position:relative;background:#8b8986;color:var(--ink);text-decoration:none}.hero>a:focus-visible{outline-color:#fff;outline-offset:-6px}
 .hero span{position:absolute;left:50%;top:95.1%;transform:translate(-50%,-50%);font-size:clamp(18px,1.5vw,24px);font-weight:600;line-height:1.25;white-space:nowrap;text-decoration:underline 1px;text-underline-offset:5px}.hero>a:hover span{text-decoration-thickness:2px}
 .hero picture{display:block}#h1{width:100%;height:var(--H);aspect-ratio:3/4;object-fit:cover}
-.hero h1{font-size:clamp(48px,6.9vw,97px);line-height:1;color:var(--red);text-align:center;white-space:nowrap;padding-top:clamp(20px,3vw,44px)}
+.hero h1{font-style:normal;font-size:clamp(48px,6.9vw,97px);line-height:1;color:var(--red);text-align:center;white-space:nowrap;padding-top:clamp(20px,3vw,44px)}
 .hero{text-align:center;padding-bottom:clamp(28px,4vw,60px)}
 .top p{max-width:46ch;margin-top:14px}
 .week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
@@ -136,14 +136,16 @@ th,td{width:20%;padding:11px 6px;text-align:center;border:1px solid #11315640;fo
 .none{padding:32px;border-radius:32px;background:var(--petal)}
 .more{grid-template-columns:repeat(4,minmax(0,1fr))}.bar{display:none}
 
-/* Product video: slides in from the side while scrolling, tap to watch it large */
-#clip{--w:clamp(104px,11vw,164px);position:fixed;right:0;bottom:16px;z-index:3;width:calc(var(--w) + 24px);padding:8px 16px 8px 8px;overflow:hidden;pointer-events:none}
-.clip{position:relative;background:var(--red);color:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #fff;transform:translateX(calc(100% + 20px));visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
-#clip.on .clip{transform:none;visibility:visible;pointer-events:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.clip video{display:block;width:var(--w);height:calc(var(--w)*16/9);object-fit:cover;background:#d8d2cc}.clip>button:first-child{display:block;width:100%;text-align:center;font-size:13px;font-weight:600}.clip>button span{display:flex;align-items:center;justify-content:center;gap:4px;min-height:32px}.clip>button span svg{width:16px;height:16px;stroke:none}
+/* Product video: slides in from the side when a product opens and keeps playing; tap to watch it large */
+#clip{--w:clamp(104px,9vw,164px);position:fixed;inset:0 0 0 auto;z-index:3;width:calc(var(--w) + 24px);overflow:hidden;pointer-events:none}
+.clip{position:absolute;top:0;left:8px;width:var(--w);background:var(--red);color:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #fff;transform:translate(calc(100% + 20px),var(--y,0px));visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+#clip.on .clip{transform:translate(0,var(--y,0px));visibility:visible;pointer-events:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.clip video{display:block;width:100%;height:calc(var(--w)*16/9);object-fit:cover;background:#d8d2cc}.clip>button:first-child{display:block;width:100%;text-align:center;font-size:13px;font-weight:600}.clip>button span{display:flex;align-items:center;justify-content:center;gap:4px;min-height:32px}.clip>button span svg{width:16px;height:16px;stroke:none}
 .clip .no{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center}.clip .no svg{width:26px;height:26px;padding:6px;border-radius:50%;background:#113156d9}
-#cliptab{position:fixed;right:0;top:50%;z-index:3;display:none;align-items:center;gap:4px;padding:14px 6px;writing-mode:vertical-rl;background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:10px 0 0 10px;transform:translate(100%,-50%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}#cliptab svg{width:16px;height:16px;stroke:none}
-#cliptab.on{transform:translate(0,-50%);visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s}@media(min-width:1001px){#cliptab{display:flex}}
+/* tablets and computers: a free lane on the right, so the video covers nothing */
+@media(min-width:641px){#pdp.film .wrap{padding-right:max(var(--g),calc(clamp(104px,9vw,164px) + 36px - max(0px,(100vw - 1440px)/2)))}}
+@media(min-width:1141px){#pdp.film .fit{padding-right:var(--g)}}
+@media(min-width:1001px){#pdp.film .pd{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}}
 #film{margin:auto;overflow:hidden;background:var(--red);border-radius:14px}#film video{display:block;width:min(100vw - 32px,(100vh - 48px)*.5625,520px);aspect-ratio:9/16;object-fit:contain}
 dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:none;max-height:none}dialog::backdrop{background:#081a3080}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;z-index:2}
@@ -175,7 +177,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
  .shots{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(max(5,var(--n)),minmax(0,1fr))}
  .row{grid-template-columns:104px 1fr 42px}.row .btn{padding:0 10px}.bar{font-size:14px;line-height:1.4}.bar .btn{min-height:42px;padding:0 22px;font-size:14.5px}
  .bar{display:flex;position:fixed;inset:auto 0 0;z-index:4;background:var(--paper);padding:10px var(--g);justify-content:space-between;align-items:center;gap:14px;box-shadow:0 -1px 0 #11315633}
- #clip{--w:92px;bottom:66px;width:calc(var(--w) + 20px);padding-right:12px}.clip>button:first-child{font-size:12px}body.pdp footer{padding-bottom:100px}body.pdp .toast{bottom:88px}.join .btn{padding:0 20px}footer img{margin-right:40%}
+ #clip{--w:92px;width:calc(var(--w) + 20px)}.clip>button:first-child{font-size:12px}body.pdp footer{padding-bottom:100px}body.pdp .toast{bottom:88px}.join .btn{padding:0 20px}footer img{margin-right:40%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -193,7 +195,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
 </div></header>
 <main id="top">
 <section class="hero" id="hero">
- <a href="#piece-ivory"><picture><source media="(min-width:641px)" srcset="hero-desktop.jpg"><img id="h1" src="hero-phone.jpg" width="1080" height="1440" fetchpriority="high" alt="Model in the ivory collared top, dark blue jeans and round sunglasses"></picture><span>Shop all</span></a>
+ <a href="#all"><picture><source media="(min-width:641px)" srcset="hero-desktop.jpg"><img id="h1" src="hero-phone.jpg" width="1080" height="1440" fetchpriority="high" alt="Model in the ivory collared top, dark blue jeans and round sunglasses"></picture><span>Shop all</span></a>
  <h1>Desk chic</h1>
 </section>
 <section class="sec tint" id="plan"><div class="wrap">
@@ -224,8 +226,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
 <dialog id="saved" class="side" aria-label="Saved pieces"></dialog>
 <dialog id="bag" class="side" aria-label="Your bag"></dialog>
 <dialog id="pick" aria-label="Choose your size"></dialog>
-<div id="clip"><div class="clip"><button id="clipplay"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg>Watch video</span></button><button class="no" id="clipno" aria-label="Hide the video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
-<button id="cliptab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg>Watch video</button>
+<div id="clip"><div class="clip"><button id="clipplay"><video muted loop playsinline autoplay preload="auto" tabindex="-1" aria-hidden="true"></video><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg>Watch video</span></button><button class="no" id="clipno" aria-label="Hide the video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <dialog id="film" aria-label="Product video"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><video muted loop playsinline controls preload="none"></video></dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -376,17 +377,23 @@ const product=k=>{const p=by(k),R=revs(k);size=firstIn(k);qty=1;picked=false;
  sizeOn()};
 // Product videos: add videos/<key>.mp4 and videos/<key>.webp (still picture), then add the key here
 const FILM=['ivory','dress','blue','camel'];
-let film='',shut=false,soon=0;
-const clipV=$('clip').querySelector('video'),filmV=$('film').querySelector('video');
-// The video never sits on top of the photos, the size and buy buttons, the size table or other products
-const free=el=>{const r=el.getBoundingClientRect();return r.width>0&&![...$('pdp').querySelectorAll('.gal,.thumbs,.rate,.lab,.sz,.row,.pd .btn,.unit,table,.more'),document.querySelector('footer')].some(x=>{const b=x.getBoundingClientRect();return b.width&&b.left<r.right&&b.right>r.left+8&&b.top<r.bottom&&b.bottom>r.top})};
-const clipOn=on=>{if(on===$('clip').classList.contains('on'))return;$('clip').classList.toggle('on',on);if(on&&!matchMedia('(prefers-reduced-motion:reduce)').matches){if(!clipV.getAttribute('src'))clipV.src='videos/'+film+'.mp4';clipV.play().catch(()=>{})}else clipV.pause()};
-const clipGo=()=>{const go=film&&scrollY>120,ok=go&&!shut&&free($('clip'));clearTimeout(soon);if(!ok)clipOn(false);$('cliptab').classList.toggle('on',!!go&&!ok&&free($('cliptab')));if(ok)soon=setTimeout(()=>{$('cliptab').classList.remove('on');clipOn(true)},180)};
-const clipFor=k=>{const n=FILM.includes(k)?k:'';if(n!==film){film=n;shut=false;if($('film').open)$('film').close();clipOn(false);clipV.pause();clipV.removeAttribute('src');clipV.load();if(n){clipV.poster='videos/'+n+'.webp';$('clipplay').setAttribute('aria-label','Watch the video of the '+by(n).t)}}clipGo()};
-addEventListener('scroll',clipGo,{passive:true});addEventListener('resize',clipGo);
-$('clipplay').onclick=$('cliptab').onclick=()=>{clipV.pause();filmV.poster='videos/'+film+'.webp';filmV.src='videos/'+film+'.mp4';$('film').showModal();filmV.play().catch(()=>{})};
-$('film').addEventListener('close',()=>{filmV.pause();filmV.removeAttribute('src');filmV.load();if($('clip').classList.contains('on'))clipV.play().catch(()=>{})});
-$('clipno').onclick=()=>{shut=true;clipGo()};
+let film='',due=0;
+const clipV=$('clip').querySelector('video'),filmV=$('film').querySelector('video'),clipC=$('clip').querySelector('.clip');clipV.muted=filmV.muted=true;
+const clipPlay=()=>{if(film&&!$('film').open&&!document.hidden&&clipV.paused&&$('clip').dataset.shut!=='1')clipV.play().catch(()=>{})};
+// Two places: under the menu bar or at the bottom. It takes the one that keeps the size, bag and Buy now buttons free
+const clipAt=()=>{due=0;if(!film)return;const h=clipC.offsetHeight,x=$('clip').getBoundingClientRect(),L=x.left+8,R=L+clipC.offsetWidth,bar=$('pdp').querySelector('.bar'),low=x.height-(bar?.offsetHeight||0)-(bar?.offsetHeight?8:16)-h,top=document.querySelector('header').getBoundingClientRect().bottom+8;
+ const hit=y=>[...$('pdp').querySelectorAll('.rate,.lab a,.sz,.row,.pd .btn,.unit,table,.more .btn,.more .heart'),...document.querySelectorAll('footer a')].reduce((t,e)=>{const b=e.getBoundingClientRect(),w=Math.min(R,b.right)-Math.max(L,b.left),v=Math.min(y+h,b.bottom)-Math.max(y,b.top);return w>0&&v>0?t+w*v*(e.tagName==='TABLE'?.3:1):t},0);
+ const phone=innerWidth<641,was=$('clip').dataset.at||(phone?'top':'low'),next=was==='top'?'low':'top',Y={top,low};const at=hit(Y[was])>0&&hit(Y[next])<hit(Y[was])?next:was;$('clip').dataset.at=at;clipC.style.setProperty('--y',Math.round(Y[at])+'px')};
+const clipSoon=()=>{due=due||requestAnimationFrame(clipAt)};
+const clipFor=k=>{const n=FILM.includes(k)?k:'';if(n===film)return;film=n;if($('film').open)$('film').close();$('clip').classList.remove('on');$('clip').dataset.at=$('clip').dataset.shut='';$('pdp').classList.toggle('film',!!n);clipV.pause();
+ if(!n){clipV.removeAttribute('src');clipV.load();return}
+ clipV.poster='videos/'+n+'.webp';clipV.src='videos/'+n+'.mp4';$('clipplay').setAttribute('aria-label','Watch the video of the '+by(n).t);clipPlay();setTimeout(()=>{if(film===n){clipAt();$('clip').classList.add('on')}},350)};
+addEventListener('scroll',clipSoon,{passive:true});addEventListener('resize',clipSoon);
+// Phones on battery saver only start a video after a touch, so every touch tries again
+['touchend','click','keydown','pageshow'].forEach(e=>addEventListener(e,clipPlay,{passive:true}));document.addEventListener('visibilitychange',clipPlay);clipV.addEventListener('canplay',clipPlay);
+$('clipplay').onclick=()=>{clipV.pause();filmV.poster='videos/'+film+'.webp';filmV.src='videos/'+film+'.mp4';$('film').showModal();filmV.play().catch(()=>{})};
+$('film').addEventListener('close',()=>{filmV.pause();filmV.removeAttribute('src');filmV.load();clipPlay()});
+$('clipno').onclick=()=>{$('clip').dataset.shut='1';$('clip').classList.remove('on');clipV.pause()};
 // #all is the full shop, #piece-pink opens a product page, any other hash is a place on the home page
 let homeY=0,allY=0,at='',fresh=false;
 const jump=y=>scrollTo({top:y,behavior:'instant'});
