@@ -136,6 +136,15 @@ th,td{width:20%;padding:11px 6px;text-align:center;border:1px solid #11315640;fo
 .none{padding:32px;border-radius:32px;background:var(--petal)}
 .more{grid-template-columns:repeat(4,minmax(0,1fr))}.bar{display:none}
 
+/* Product video: slides in from the side while scrolling, tap to watch it large */
+#clip{--w:clamp(104px,11vw,164px);position:fixed;right:0;bottom:16px;z-index:3;width:calc(var(--w) + 24px);padding:8px 16px 8px 8px;overflow:hidden;pointer-events:none}
+.clip{position:relative;background:var(--red);color:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #fff;transform:translateX(calc(100% + 20px));visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+#clip.on .clip{transform:none;visibility:visible;pointer-events:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.clip video{display:block;width:var(--w);height:calc(var(--w)*16/9);object-fit:cover;background:#d8d2cc}.clip>button:first-child{display:block;width:100%;text-align:center;font-size:13px;font-weight:600}.clip>button span{display:flex;align-items:center;justify-content:center;gap:4px;min-height:32px}.clip>button span svg{width:16px;height:16px;stroke:none}
+.clip .no{position:absolute;top:0;right:0;width:44px;height:44px;display:grid;place-items:center}.clip .no svg{width:26px;height:26px;padding:6px;border-radius:50%;background:#113156d9}
+#cliptab{position:fixed;right:0;top:50%;z-index:3;display:none;align-items:center;gap:4px;padding:14px 6px;writing-mode:vertical-rl;background:var(--red);color:#fff;font-size:13px;font-weight:600;border-radius:10px 0 0 10px;transform:translate(100%,-50%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}#cliptab svg{width:16px;height:16px;stroke:none}
+#cliptab.on{transform:translate(0,-50%);visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s}@media(min-width:1001px){#cliptab{display:flex}}
+#film{margin:auto;overflow:hidden;background:var(--red);border-radius:14px}#film video{display:block;width:min(100vw - 32px,(100vh - 48px)*.5625,520px);aspect-ratio:9/16;object-fit:contain}
 dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:none;max-height:none}dialog::backdrop{background:#081a3080}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;z-index:2}
 #pick{width:min(460px,calc(100vw - 32px));margin:auto;padding:24px}#pick .it{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;padding-right:40px}#pick .it img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:var(--petal)}
@@ -166,7 +175,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
  .shots{grid-template-columns:minmax(0,1fr)}.thumbs{grid-template-columns:repeat(max(5,var(--n)),minmax(0,1fr))}
  .row{grid-template-columns:104px 1fr 42px}.row .btn{padding:0 10px}.bar{font-size:14px;line-height:1.4}.bar .btn{min-height:42px;padding:0 22px;font-size:14.5px}
  .bar{display:flex;position:fixed;inset:auto 0 0;z-index:4;background:var(--paper);padding:10px var(--g);justify-content:space-between;align-items:center;gap:14px;box-shadow:0 -1px 0 #11315633}
- body.pdp footer{padding-bottom:100px}body.pdp .toast{bottom:88px}.join .btn{padding:0 20px}footer img{margin-right:40%}
+ #clip{--w:92px;bottom:66px;width:calc(var(--w) + 20px);padding-right:12px}.clip>button:first-child{font-size:12px}body.pdp footer{padding-bottom:100px}body.pdp .toast{bottom:88px}.join .btn{padding:0 20px}footer img{margin-right:40%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -215,6 +224,9 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
 <dialog id="saved" class="side" aria-label="Saved pieces"></dialog>
 <dialog id="bag" class="side" aria-label="Your bag"></dialog>
 <dialog id="pick" aria-label="Choose your size"></dialog>
+<div id="clip"><div class="clip"><button id="clipplay"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg>Watch video</span></button><button class="no" id="clipno" aria-label="Hide the video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+<button id="cliptab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/></svg>Watch video</button>
+<dialog id="film" aria-label="Product video"><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><video muted loop playsinline controls preload="none"></video></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -362,10 +374,23 @@ const product=k=>{const p=by(k),R=revs(k);size=firstIn(k);qty=1;picked=false;
  <section class="sec wrap" style="padding-top:0"><div class="top"><h2>You may also love</h2></div><div class="grid more">${more.map(card).join('')}</div></section>
  <div class="bar"><span><b>${rs(p.p)}</b><br><span id="barz"></span></span><button class="btn" data-add="${k}">Add to bag</button></div>`;
  sizeOn()};
+// Product videos: add videos/<key>.mp4 and videos/<key>.webp (still picture), then add the key here
+const FILM=['ivory','dress','blue','camel'];
+let film='',shut=false,soon=0;
+const clipV=$('clip').querySelector('video'),filmV=$('film').querySelector('video');
+// The video never sits on top of the photos, the size and buy buttons, the size table or other products
+const free=el=>{const r=el.getBoundingClientRect();return r.width>0&&![...$('pdp').querySelectorAll('.gal,.thumbs,.rate,.lab,.sz,.row,.pd .btn,.unit,table,.more'),document.querySelector('footer')].some(x=>{const b=x.getBoundingClientRect();return b.width&&b.left<r.right&&b.right>r.left+8&&b.top<r.bottom&&b.bottom>r.top})};
+const clipOn=on=>{if(on===$('clip').classList.contains('on'))return;$('clip').classList.toggle('on',on);if(on&&!matchMedia('(prefers-reduced-motion:reduce)').matches){if(!clipV.getAttribute('src'))clipV.src='videos/'+film+'.mp4';clipV.play().catch(()=>{})}else clipV.pause()};
+const clipGo=()=>{const go=film&&scrollY>120,ok=go&&!shut&&free($('clip'));clearTimeout(soon);if(!ok)clipOn(false);$('cliptab').classList.toggle('on',!!go&&!ok&&free($('cliptab')));if(ok)soon=setTimeout(()=>{$('cliptab').classList.remove('on');clipOn(true)},180)};
+const clipFor=k=>{const n=FILM.includes(k)?k:'';if(n!==film){film=n;shut=false;if($('film').open)$('film').close();clipOn(false);clipV.pause();clipV.removeAttribute('src');clipV.load();if(n){clipV.poster='videos/'+n+'.webp';$('clipplay').setAttribute('aria-label','Watch the video of the '+by(n).t)}}clipGo()};
+addEventListener('scroll',clipGo,{passive:true});addEventListener('resize',clipGo);
+$('clipplay').onclick=$('cliptab').onclick=()=>{clipV.pause();filmV.poster='videos/'+film+'.webp';filmV.src='videos/'+film+'.mp4';$('film').showModal();filmV.play().catch(()=>{})};
+$('film').addEventListener('close',()=>{filmV.pause();filmV.removeAttribute('src');filmV.load();if($('clip').classList.contains('on'))clipV.play().catch(()=>{})});
+$('clipno').onclick=()=>{shut=true;clipGo()};
 // #all is the full shop, #piece-pink opens a product page, any other hash is a place on the home page
 let homeY=0,allY=0,at='',fresh=false;
 const jump=y=>scrollTo({top:y,behavior:'instant'});
-const show=id=>{['top','shopAll','pdp'].forEach(x=>$(x).hidden=x!==id);document.body.classList.toggle('pdp',id==='pdp')};
+const show=id=>{['top','shopAll','pdp'].forEach(x=>$(x).hidden=x!==id);document.body.classList.toggle('pdp',id==='pdp');clipFor(id==='pdp'?at:'')};
 const route=()=>{const h=location.hash.slice(1),k=h.startsWith('piece-')&&by(h.slice(6))?h.slice(6):'',was=at;
  if(!was)homeY=scrollY;else if(was==='all')allY=scrollY;
  if(k){if(k!==at)product(k);at=k;show('pdp');jump(0);return}
