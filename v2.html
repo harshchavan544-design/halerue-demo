@@ -40,7 +40,8 @@ main{animation:rise .6s ease}@keyframes rise{from{opacity:0}}
 .day img,.pic img,.look>img,.gal img,.vow>img,.love figcaption img,.side li img{object-fit:contain}
 .hero>div{background:var(--red)}
 #h1{width:min(40vw,780px,max(600px,(100vh - 104px)*.8));height:auto;margin:auto;aspect-ratio:4/5;object-fit:contain}
-.hero h1{font-size:clamp(80px,13.6vw,250px);line-height:.95;color:var(--red);text-align:center;white-space:nowrap;padding:clamp(20px,3vw,44px) 0 clamp(26px,4vw,60px)}
+.hero h1{font-size:clamp(80px,13.6vw,250px);line-height:.95;color:var(--red);text-align:center;white-space:nowrap;padding:clamp(20px,3vw,44px) 0 clamp(18px,2.4vw,32px)}
+.hero{text-align:center;padding-bottom:clamp(28px,4vw,60px)}
 .top p{max-width:46ch;margin-top:14px}
 .week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .day h3{font:italic 400 28px/1.1 Lato,system-ui,sans-serif;color:var(--red);text-align:center;margin-bottom:12px}
@@ -57,7 +58,7 @@ main{animation:rise .6s ease}@keyframes rise{from{opacity:0}}
 .look h3{font:italic 400 clamp(26px,2.6vw,36px)/1.1 Lato,system-ui,sans-serif;color:var(--red)}
 .look li{padding:9px 0;border-top:1px solid #11315633}
 .look .btn{margin-top:auto;align-self:start}
-#style h2,.look h3{color:#2467a8}.look{color:var(--red)}
+.look{color:var(--red)}
 .arrows{display:flex;gap:8px}.arrows button{width:50px;height:50px;border-radius:50%;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red);display:grid;place-items:center}.arrows button:hover{background:var(--red);color:#fff}
 
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
@@ -186,6 +187,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--paper);max-width:non
 <section class="hero" id="hero">
  <div><img id="h1" src="hero.jpg" width="1080" height="1350" fetchpriority="high" alt="Model in the ivory collared top, dark blue jeans and round sunglasses"></div>
  <h1>Desk chic</h1>
+ <a class="btn" href="#all">Shop all</a>
 </section>
 <section class="sec tint" id="plan"><div class="wrap">
  <div class="top"><div><h2>Plan my week</h2><p>Five days, five outfits. Swap any piece until it feels like you.</p></div><button class="btn" id="mix">Surprise me</button></div>
