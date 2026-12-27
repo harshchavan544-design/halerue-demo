@@ -123,7 +123,9 @@ footer p{flex-basis:100%;color:var(--soft);margin-top:12px}
 details{border-bottom:1px solid #11315633}summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
 details>*:not(summary){margin-bottom:16px}details li{padding:4px 0 4px 18px;position:relative}details li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .why{background:var(--red);color:#fff}.why .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:40px clamp(32px,6vw,96px)}
-.buy [data-go=why]{display:inline-block}
+.usp{background:var(--petal);color:var(--red);padding:16px 18px}.usp h3{font:italic 400 21px/1.2 Lato,system-ui,sans-serif;margin-bottom:8px}
+.usp li{display:flex;gap:10px;align-items:start;padding:3px 0;font-weight:600}.usp li svg{flex:none;width:18px;height:18px;margin-top:2px;padding:3px;border-radius:50%;background:var(--red);color:#fff;stroke-width:3.500}
+.usp p{margin-top:8px;font-size:14px}.usp a{white-space:nowrap}
 .why h2{color:var(--petal);font-size:clamp(27px,3.3vw,46px)}.why h2+p{margin-top:16px;font-size:16px;max-width:32ch}.why b{white-space:nowrap}
 .why ul{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(24px,3vw,48px)}.why li{border-top:1px solid #ffffff4d;padding-top:18px}
 .why li p{font-size:15px}.why h3{font:italic 400 clamp(19px,1.7vw,23px)/1.2 Lato,system-ui,sans-serif;color:var(--petal);margin-bottom:8px}
@@ -269,7 +271,7 @@ const SAMPLE=[
  {k:'black',n:'Sample review',d:'for display only',r:4,q:"Sharp shoulders and a clean neckline. A good blazer for important meetings."},
  {k:'black',n:'Sample review',d:'for display only',r:4,q:"Well structured, and it makes a simple outfit look finished."}
 ];
-// Why the pieces above ₹2,000 cost what they do; every fact is from the product pages, reviews and policies on halerue.com
+// Why each piece costs what it does; every fact is from the product pages, reviews and policies on halerue.com
 const LINEN60=['60s Lea pure linen','A fine, breathable linen yarn with nothing blended in, so it stays light through a long workday.'],HOME=['Washes at home','Gentle machine wash at 30°C. It does not need dry cleaning, so it costs you less to look after.'],SWAP=['Free size exchange','Wrong size? Ask within 3 days of delivery and the exchange is free, as long as your size is in stock.'];
 const WHY={
  pink:[LINEN60,['A collar that stands out','The wide pointed collar makes a simple top look dressed up, even without a jacket.'],HOME,SWAP],
@@ -278,7 +280,23 @@ const WHY={
  camel:[['Hidden hooks inside','They hold the wrap front closed, so you stay covered without adjusting it all day.'],['One statement button','A round, collarless neck and a single button keep the front clean and sharp.'],['Works with what you own','Black trousers for the office, blue jeans for the weekend, or a black skort.'],SWAP],
  linen:[LINEN60,['Finished on the inside too','Sanchi, who bought it, says the lining’s “fabric and design is really well thought”.'],HOME,SWAP],
  vest:[['Between a blazer and a top','You get the tailored look of a blazer with the ease of a fitted top.'],['A shaped waist','The cinched waist and split front hem give a flattering line.'],['Works with what you own','White or black formal trousers, blue jeans, or a long white satin skirt.'],SWAP],
+ powder:[['The belt is included','A matching belt draws in the waist, so the top looks finished without adding anything.'],['Made for real workdays','The poly viscose fabric is made to last through real workdays.'],['Easy to look after','Gentle, cold machine wash at home. Wash the belt by hand.'],SWAP],
+ ivory:[['A neckline that stands out','The statement lapel gives a simple top the polish of a jacket.'],['Pearl buttons','Elegant pearl buttons add a finished touch to an everyday work outfit.'],['Works with what you own','Dark blue jeans, brown or black trousers, or a long brown satin skirt.'],SWAP],
+ blue:[['A clean, sleek front','The buttons are hidden behind a concealed placket for a minimal look.'],['Cuffs with character','Wide bell cuffs with subtle button details lift a classic work shirt.'],['Flattering, not tight','Cotton and viscose, tailored to flatter without feeling tight. Wear it tucked in or out.'],SWAP],
  black:[['Structure you can see','Sharp shoulders and a sculpted neckline give it a strong, formal shape.'],['Stretch in the fabric','Lycra is blended with terry rayon, so a tailored blazer still lets you move.'],['A colour you can repeat','Black goes with the trousers, skirts and dresses you already own.'],SWAP]};
+// Three short selling points per piece, shown beside the price; same sources as WHY
+const LIN='60s Lea pure linen, breathable all day',USP={
+ pink:[LIN,'Statement collar, no jacket needed','Washes at home, no dry cleaning bills'],
+ mint:[LIN,'Easy fit with a shaped, gathered waist','Washes at home, no dry cleaning bills'],
+ linen:[LIN,'Lined, and well finished on the inside','A blazer you can wash at home'],
+ dress:['Belt included, so the outfit is complete','One dress for desk, brunch and dinner','Delicate buttons, split round neckline'],
+ camel:['Hidden hooks keep the wrap front closed','One statement button, clean front','Dress it up for work or wear it with jeans'],
+ vest:['The polish of a blazer, the ease of a top','Cinched waist for a flattering shape','Goes with trousers, jeans or a long skirt'],
+ black:['Sharp shoulders and a sculpted neckline','Lycra in the fabric, so you can move','Goes with the workwear you already own'],
+ powder:['Belt included, to shape your waist','Made to last through real workdays','Washes at home on a gentle, cold wash'],
+ ivory:['Statement lapel, polished on its own','Elegant pearl buttons down the front','Tailored fit for trousers or jeans'],
+ blue:['Hidden buttons for a sleek, clean front','Statement bell cuffs with button details','Flatters without feeling tight']};
+const usp=k=>{const p=by(k);return `<div class="usp"><h3>Why it’s worth ${rs(p.p)}</h3><ul>${[...USP[k],'Free size exchange within 3 days'].map(x=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>${x}</li>`).join('')}</ul><p>About <b>${rs(Math.round(p.p/52))} a wear</b>, worn weekly for a year. <a href="#why" data-go="why">Read more</a></p></div>`};
 const FAQ=[['Are your fabrics comfortable for all day wear?','Yes. We use breathable, high-quality fabrics chosen specifically for long workdays and Indian weather conditions.'],['What is the return window?','Returns must be initiated within 7 days of delivery.'],['Are your shipping charges refundable?','Return shipping charges are non-refundable unless the item received was defective or incorrect.'],['How long does it take to process a return?','Once the returned item passes quality inspection, refunds or credits are processed within 7-10 business days.'],['Can I contact you for styling or order support?','Absolutely. You can reach us via email or DM us on Instagram, and our team will assist you.']];
 // v = average out of 5; part stars fill part way, and 0 draws outlines only
 const STAR='M12.00 2.80L14.65 9.16L21.51 9.71L16.28 14.19L17.88 20.89L12.00 17.30L6.12 20.89L7.72 14.19L2.49 9.71L9.35 9.16z',stars=v=>`<span class="stars" role="img" aria-label="${v?v.toFixed(1)+' out of 5 stars':'Not rated yet'}">${[0,1,2,3,4].map(i=>{const f=Math.min(1,Math.max(0,v-i));return `<svg viewBox="0 0 24 24"><path d="${STAR}"/>${f?`<path class="f" d="${STAR}"${f<1?` style="clip-path:inset(0 ${Math.round(100-f*100)}% 0 0)"`:''}/>`:''}</svg>`}).join('')}</span>`;
@@ -345,7 +363,8 @@ const product=k=>{const p=by(k),R=revs(k);size=firstIn(k);qty=1;picked=false;
  <div class="pd"><div class="shots"><div class="gal" tabindex="0" aria-label="Photos">${Array.from({length:p.n},(_,i)=>`<img src="${src(p,i+1)}" alt="${p.t}, photo ${i+1} of ${p.n}" ${i?'loading="lazy"':""}>`).join('')}</div><div class="thumbs">${Array.from({length:p.n},(_,i)=>`<button data-shot="${i}" aria-label="Show photo ${i+1}" aria-current="${!i}"><img src="${src(p,i+1)}" alt="" loading="lazy"></button>`).join('')}</div></div>
  <div class="buy"><h1>${p.t}</h1>
  <div class="price"><span>${rs(p.p)}</span><a class="rate" href="#reviews" data-go="reviews">${stars(avg(k))}${R.length?`${avg(k).toFixed(1)}, ${many(k)}`:'No reviews yet'}</a></div>
- <p>${p.d}${WHY[k]?` <a href="#why" data-go="why">Why it’s worth ${rs(p.p)}</a>`:''}</p>
+ <p>${p.d}</p>
+ ${usp(k)}
  <div><div class="lab"><span>Size</span><a href="#fit" data-go="fit">Size chart</a></div><div class="sz">${SZ.map(z=>`<button data-size="${z}">${z}</button>`).join('')}</div></div>
  <div class="row"><div class="qty"><button data-q="-1" aria-label="One fewer">−</button><span id="q" aria-live="polite">1</span><button data-q="1" aria-label="One more">+</button></div><button class="btn" data-add="${k}">Add to bag</button>${hb(p)}</div>
  <a class="btn line" id="buynow" data-buy="${k}">Buy now</a>
@@ -353,7 +372,7 @@ const product=k=>{const p=by(k),R=revs(k);size=firstIn(k);qty=1;picked=false;
  <div class="facts"><span>Easy returns</span><span>Ships worldwide</span><span>Made in India</span></div>
  <div class="acc">${p.w?`<details open><summary>${wear(p)}</summary><ul>${p.w.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}</div>
  <div><h2>Good to know</h2><div class="acc">${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></div></div></div></div>
- ${WHY[k]?`<section class="sec why" id="why"><div class="wrap"><div><h2>Why it’s worth ${rs(p.p)}</h2><p>Wear it once a week for a year and it costs you about <b>${rs(Math.round(p.p/52))} a wear</b>.</p></div><ul>${WHY[k].map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></div></section>`:''}
+ <section class="sec why" id="why"><div class="wrap"><div><h2>Why it’s worth ${rs(p.p)}</h2><p>Wear it once a week for a year and it costs you about <b>${rs(Math.round(p.p/52))} a wear</b>.</p></div><ul>${WHY[k].map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></div></section>
  <section class="sec tint" id="fit"><div class="wrap fit" id="fitIn">${chart(k)}</div></section>
  <section class="sec wrap" id="reviews" style="--s:${p.s}"><div class="rev"><div><h2>Reviews</h2>${R.length?`<p class="big score">${avg(k).toFixed(1)}</p><p>${stars(avg(k))}</p><p>${many(k)}</p>`:''}<p style="margin-top:14px"><a href="${url(p)}">Write a review on halerue.com</a></p></div>
  ${R.length?`<div class="love">${R.map(x=>fig(x)).join('')}</div>`:'<p class="none">No reviews for this piece yet. Be the first to tell us how it fits.</p>'}</div></section>
